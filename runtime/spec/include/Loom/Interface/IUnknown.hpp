@@ -19,6 +19,7 @@ namespace Loom
     class IUnknown
     {
     public:
+      virtual UINT64 QueryObjectSize() = 0;
       virtual UINT64 QueryInterfaceCount() = 0;
       virtual LPVOID QueryInterface(InterfaceID Interface) = 0;
       virtual BOOL IsAvailableCast(InterfaceID Interface) = 0;
