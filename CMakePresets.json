@@ -1,0 +1,85 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "loom.windows.clang-cl.debug",
+            "displayName": "Preset from Loom for Windows with Clang-cl (Debug)",
+            "toolchainFile": "cmake/loom.windows.clang-cl.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang-cl.debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "loom.windows.clang-cl.release",
+            "displayName": "Preset from Loom for Windows with Clang-cl (Release)",
+            "toolchainFile": "cmake/loom.windows.clang-cl.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang-cl.release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "loom.windows.clang-cl.minsizerel",
+            "displayName": "Preset from Loom for Windows with Clang-cl (MinSizeRel)",
+            "toolchainFile": "cmake/loom.windows.clang-cl.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang-cl.minsizerel",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel"
+            }
+        },
+        {
+            "name": "loom.windows.clang-cl.relwithdebinfo",
+            "displayName": "Preset from Loom for Windows with Clang-cl (RelWithDebInfo)",
+            "toolchainFile": "cmake/loom.windows.clang-cl.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang-cl.relwithdebinfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "loom.windows.clang.debug",
+            "displayName": "Preset from Loom for Windows with Clang (Debug)",
+            "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang.debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "loom.windows.clang.release",
+            "displayName": "Preset from Loom for Windows with Clang (Release)",
+            "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang.release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "loom.windows.clang.minsizerel",
+            "displayName": "Preset from Loom for Windows with Clang (MinSizeRel)",
+            "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang.minsizerel",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel"
+            }
+        },
+        {
+            "name": "loom.windows.clang.relwithdebinfo",
+            "displayName": "Preset from Loom for Windows with Clang (RelWithDebInfo)",
+            "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+            "generator": "Ninja",
+            "binaryDir": "build/presets/loom.windows.clang.relwithdebinfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        }
+    ]
+}
