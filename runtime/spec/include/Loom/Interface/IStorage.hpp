@@ -25,14 +25,8 @@ namespace Loom
       MAllocatorResult AllocatorResult;
     };
 
-    struct MStorageClassData
-    {
-      UINT64 ClassID;
-    };
-
     struct MStorageClass
     {
-      UINT64 ClassID;
       UINT64 ClassHandle;
     };
 
@@ -62,7 +56,7 @@ namespace Loom
     public:
       virtual MStorageResult GetStastic(MStorageStastic& Result) = 0;
 
-      virtual MStorageResult RegisterClass(const MStorageClassData& Request) = 0;
+      virtual MStorageResult RegisterClass() = 0;
 
       virtual MStorageResult AddItem(MStorageItem& Result, const MStorageItemData& Request) = 0;
       virtual MStorageResult RemoveItem(const MStorageResult& Item) = 0;
