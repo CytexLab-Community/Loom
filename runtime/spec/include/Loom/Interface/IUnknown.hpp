@@ -6,7 +6,7 @@ namespace Loom
 {
   namespace Interface
   {
-#pragma pack(8)
+#pragma pack(push, 8)
     struct InterfaceID
     {
       UINT64 DeveloperHash;
@@ -14,7 +14,7 @@ namespace Loom
       UINT64 ComponentHash;
       UINT32 InterfaceVersion;
     };
-#pragma pop
+#pragma pack(pop)
 
     class IUnknown
     {
