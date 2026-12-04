@@ -9,9 +9,9 @@ target_link_libraries(Loom.RunTime.Specification INTERFACE Loom.Meta)
 add_library(Loom.RunTime.Loader.Windows SHARED)
 target_include_directories(Loom.RunTime.Loader.Windows PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/include)
 file(GLOB_RECURSE Loom.Runtime.Loader.Windows_src CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/src/*.s"
-    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/src/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/src/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/src/*.s"
+    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/src/*.hpp"
 )
 target_sources(Loom.RunTime.Loader.Windows PRIVATE ${Loom.Runtime.Loader.Windows_src})
 target_link_libraries(Loom.RunTime.Loader.Windows PUBLIC Loom.RunTime.Specification Loom.LibBase.Windows Loom.Meta)
