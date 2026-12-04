@@ -1,15 +1,16 @@
 #pragma once
 
-#include "IUnknown.hpp"
+#include "types.hpp"
 
 namespace Loom
 {
   namespace Interface
   {
-    class IMovable : public virtual IUnknown
+    class IMovable
     {
     public:
-      virtual void Move(IMovable* From) = 0;
+      virtual BOOL IsAvailableMove() = 0;
+      virtual void Move(IMovable* Source) = 0;
     };
   } // namespace Interface
 } // namespace Loom

@@ -6,21 +6,25 @@ namespace Loom
 {
   namespace Interface
   {
+#pragma pack(push, 8)
+    struct InterfaceID
+    {
+      UINT64 DeveloperHash;
+      UINT64 ProjectHash;
+      UINT64 ComponentHash;
+      UINT32 InterfaceVersion;
+    };
+#pragma pack(pop)
+
     class IUnknown
     {
     public:
-#ifdef LOOM_DEBUG
-      using InterfaceID = LPCCHAR;
-      using InterfaceImplamentantionID = LPCCHAR;
-#else
-      using InterfaceID = UINT64;
-      using InterfaceImplamentantionID = UINT64;
-#endif
-
-      virtual UINT64 GetInterfaceCount() = 0;
-      virtual InterfaceID GetInterface(UINT64 Index) = 0;
-      virtual InterfaceImplamentantionID GetInterfaceImplamentantion(InterfaceID) = 0;
+      virtual UINT64 QueryObjectSize() = 0;
+      virtual UINT64 QueryInterfaceCount() = 0;
+      virtual LPVOID QueryInterface(InterfaceID Interface) = 0;
       virtual BOOL IsAvailableCast(InterfaceID Interface) = 0;
+      virtual void AddRef() = 0;
+      virtual void Release() = 0;
     };
   } // namespace Interface
 } // namespace Loom
