@@ -206,6 +206,12 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_sys_he
 {
   RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
 
+  if (Request < this->heap_size)
+  {
+    res.Error = RunTime_ASL_Allocator_Win32_Error::InvalidRequest;
+    return res;
+  }
+
   LPVOID new_sys_heap = VirtualAlloc(nullptr, Request, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 
   if (new_sys_heap == nullptr)
