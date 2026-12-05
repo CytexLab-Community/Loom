@@ -40,6 +40,8 @@ private:
 
   Loom::Interface::MAllocatorStatistic statistic;
 
+  BOOL find_hope(UINT64 Request);
+
 public:
   // IUnknown
   UINT64 QueryObjectSize() override;

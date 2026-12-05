@@ -119,3 +119,23 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::DeInit()
 
   return res;
 }
+
+BOOL RunTime_ASL_Allocator_Win32::find_hope(UINT64 Request)
+{
+  UINT64 cur_offset = 0;
+
+  for (UINT64 i = 0; i < this->statistic.Allocated; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[i];
+
+    if (item->Offset - cur_offset >= Request)
+      return true;
+
+    cur_offset = item->Offset + item->Size;
+  }
+
+  if (this->statistic.Size - cur_offset >= Request)
+    return true;
+
+  return false;
+}
