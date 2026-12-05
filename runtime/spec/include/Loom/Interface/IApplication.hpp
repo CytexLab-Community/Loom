@@ -4,8 +4,8 @@
 
 #pragma once
 
-#include "types.hpp"
 #include "IUnknown.hpp"
+#include "types.hpp"
 
 namespace Loom
 {
@@ -14,7 +14,12 @@ namespace Loom
     class IApplication
     {
     public:
+      static InterfaceID QueryInterfaceID()
+      {
+        return {(UINT64)0xc3a7a480717bc92c, (UINT64)0x33d0fa882c35523c, (UINT64)0xc2ee954d0b34a42c, 1};
+      }
+
       virtual IUnknown* QueryObject(InterfaceID Interface) = 0;
     };
-  }
-}
+  } // namespace Interface
+} // namespace Loom
