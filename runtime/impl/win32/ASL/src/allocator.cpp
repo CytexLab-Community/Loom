@@ -372,3 +372,14 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Allocate(Loom::In
 
   return res;
 }
+
+RunTime_ASL_Allocator_Win32_Item* RunTime_ASL_Allocator_Win32::get_item(UINT64 Handle)
+{
+  for (UINT64 i = 0; i < this->statistic.Allocated; i++)
+  {
+    if (this->sys_heap[i].Handle == Handle)
+      return &this->sys_heap[i];
+  }
+
+  return nullptr;
+}
