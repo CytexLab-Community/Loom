@@ -25,11 +25,6 @@ enum class RunTime_ASL_Allocator_Win32_Error : UINT8
   AllocatorIsHandle = 4,
 };
 
-struct RunTime_ASL_Allocator_Win32_Result
-{
-  RunTime_ASL_Allocator_Win32_Error Error;
-};
-
 struct RunTime_ASL_Allocator_Win32_SysResult
 {
   RunTime_ASL_Allocator_Win32_Error Error;
@@ -83,7 +78,7 @@ public:
                                                      const Loom::Interface::MAllocatorHandle& Handle) override;
 
   // RunTime_ASL_Allocator_Win32
-  RunTime_ASL_Allocator_Win32_Result LastResult;
+  RunTime_ASL_Allocator_Win32_SysResult LastResult;
 
   Loom::Interface::MAllocatorResult Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
   Loom::Interface::MAllocatorResult DeInit();

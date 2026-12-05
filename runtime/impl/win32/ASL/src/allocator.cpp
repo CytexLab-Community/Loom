@@ -323,3 +323,52 @@ void RunTime_ASL_Allocator_Win32::fast_defragment()
     cur_offset += item->Size;
   }
 }
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Allocate(Loom::Interface::MAllocatorHandle& Result,
+                                                                        UINT64 Request)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  BOOL defragmented = false;
+
+  while (true)
+  {
+    BOOL found_hope = this->find_hope(Request);
+
+    if (found_hope == true)
+      break;
+
+    if (defragmented == false)
+    {
+      defragmented = true;
+      this->fast_defragment();
+    }
+    else
+    {
+      RunTime_ASL_Allocator_Win32_SysResult sys_res = this->extend_heap(this->heap_size * 2);
+
+      if (sys_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
+      {
+        res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+        this->LastResult = sys_res;
+        return res;
+      }
+    }
+  }
+
+  UINT64 offset = this->get_offset(Request);
+
+  UINT64 handle;
+  RunTime_ASL_Allocator_Win32_SysResult sys_res = this->insert_item(handle, offset, Request);
+
+  if (sys_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
+  {
+    this->LastResult = sys_res;
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    return res;
+  }
+
+  Result.Handle = handle;
+
+  return res;
+}
