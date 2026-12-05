@@ -68,7 +68,6 @@ namespace Loom
 
       virtual MAllocatorResult Resolve(LPVOID& Result, const MAllocatorHandle& Handle) = 0;
       virtual MAllocatorResult UnResolve(const MAllocatorHandle& Handle) = 0;
-      virtual MAllocatorResult GetRefs(const MAllocatorHandle& Handle) = 0;
       virtual MAllocatorResult GetItemStatistic(MAllocatorItemStatistic& Result, const MAllocatorHandle& Handle) = 0;
     };
   } // namespace Interface
