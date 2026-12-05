@@ -6,7 +6,7 @@ add_library(Loom.RunTime.Specification INTERFACE)
 target_include_directories(Loom.RunTime.Specification INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/spec/include)
 target_link_libraries(Loom.RunTime.Specification INTERFACE Loom.Meta)
 
-add_library(Loom.RunTime.Loader.Windows SHARED)
+add_library(Loom.RunTime.Loader.Windows STATIC)
 target_include_directories(Loom.RunTime.Loader.Windows PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/include)
 file(GLOB_RECURSE Loom.Runtime.Loader.Windows_src CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/src/*.s"
