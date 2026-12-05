@@ -30,6 +30,7 @@ void RunTime_ASL_Allocator_Win32::Move(IMovable* Source)
   this->heap_size = obj->heap_size;
   this->sys_heap_size = obj->sys_heap_size;
   this->statistic = obj->statistic;
+  this->statistic_sys_heap = obj->statistic_sys_heap;
 
   this->heap = nullptr;
   this->sys_heap = nullptr;
@@ -37,6 +38,7 @@ void RunTime_ASL_Allocator_Win32::Move(IMovable* Source)
   this->sys_heap_size = 0;
 
   LoomMemSet(&this->statistic, 0x00, sizeof(this->statistic));
+  LoomMemSet(&this->statistic_sys_heap, 0x00, sizeof(this->statistic_sys_heap));
 }
 
 Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize)
@@ -81,6 +83,9 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 Start
   this->statistic.Used = 0;
   this->statistic.Allocated = 0;
   this->statistic.TotalRefs = 0;
+  this->statistic_sys_heap.Size = StartSysHeapSize;
+  this->statistic_sys_heap.Free = StartSysHeapSize;
+  this->statistic_sys_heap.Used = 0;
 
   return res;
 }
@@ -117,6 +122,7 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::DeInit()
   this->sys_heap_size = 0;
 
   LoomMemSet(&this->statistic, 0x00, sizeof(this->statistic));
+  LoomMemSet(&this->statistic_sys_heap, 0x00, sizeof(this->statistic_sys_heap));
 
   return res;
 }

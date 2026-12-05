@@ -49,6 +49,7 @@ private:
   UINT64 new_handle;
 
   Loom::Interface::MAllocatorStatistic statistic;
+  Loom::Interface::MAllocatorStatisticSysHeap statistic_sys_heap;
 
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
