@@ -19,6 +19,7 @@ namespace Loom
       AllocatorIsHandle = 3,
       SystemError = 4,
       ImplamentantionError = 5,
+      ItemIsHandle = 6,
     };
 
 #pragma pack(push, 8)
