@@ -26,6 +26,6 @@ file(GLOB_RECURSE Loom.RunTime.Loader.Windows_src CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/loader/src/*.hpp"
 )
 target_sources(Loom.RunTime.Loader.Windows PRIVATE ${Loom.RunTime.Loader.Windows_src})
-target_link_libraries(Loom.RunTime.Loader.Windows PUBLIC Loom.RunTime.Specification Loom.LibBase.Windows Loom.Meta)
+target_link_libraries(Loom.RunTime.Loader.Windows PUBLIC Loom.RunTime.ASL.Windows Loom.RunTime.Specification Loom.LibBase.Windows Loom.Meta)
 target_compile_definitions(Loom.RunTime.Loader.Windows PRIVATE BUILD_LOOM_RUNTIME_LOADER_WINDOWS LOOM_MODULE="RunTime.Loader.Windows")
 endif()
