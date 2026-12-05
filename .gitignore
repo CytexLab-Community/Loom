@@ -1,5 +1,8 @@
 build
 out
+.idea
+.vscode
+.vs
 *.a
 *.lib
 *.exe
