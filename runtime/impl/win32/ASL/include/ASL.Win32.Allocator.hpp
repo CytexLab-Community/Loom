@@ -4,12 +4,30 @@
 
 #pragma once
 
-#include "Loom/Interface/IUnknown.hpp"
-#include "Loom/Interface/IMovable.hpp"
 #include "Loom/Interface/IAllocator.hpp"
+#include "Loom/Interface/IMovable.hpp"
+#include "Loom/Interface/IUnknown.hpp"
 
-class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown, Loom::Interface::IMovable, Loom::Interface::IAllocator
+struct RunTime_ASL_Allocator_Win32_Item
 {
+  UINT64 Size;
+  UINT64 Offset;
+  UINT64 Refs;
+};
+
+class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
+                                    Loom::Interface::IMovable,
+                                    Loom::Interface::IAllocator
+{
+private:
+  RunTime_ASL_Allocator_Win32_Item* sys_heap;
+  LPVOID heap;
+
+  UINT64 sys_heap_size;
+  UINT64 heap_size;
+
+  Loom::Interface::MAllocatorStatistic statistic;
+
 public:
   // IUnknown
   UINT64 QueryObjectSize() override;
@@ -18,17 +36,18 @@ public:
   void Release() override;
 
   // IMovable
-  void Move(IMovable *Source) override;
+  void Move(IMovable* Source) override;
 
   // IAllocator
-  Loom::Interface::MAllocatorResult GetStatistic(Loom::Interface::MAllocatorStatistic &Result) override;
-  Loom::Interface::MAllocatorResult IsValid(BOOL &Result) override;
-  Loom::Interface::MAllocatorResult Allocate(Loom::Interface::MAllocatorHandle &Result, UINT64 Request) override;
-  Loom::Interface::MAllocatorResult Free(const Loom::Interface::MAllocatorHandle &Handle) override;
-  Loom::Interface::MAllocatorResult ReSize(const Loom::Interface::MAllocatorHandle &Handle) override;
-  Loom::Interface::MAllocatorResult Resolve(LPVOID &Result, const Loom::Interface::MAllocatorHandle &Handle) override;
-  Loom::Interface::MAllocatorResult UnResolve(const Loom::Interface::MAllocatorHandle &Handle) override;
-  Loom::Interface::MAllocatorResult GetItemStatistic(Loom::Interface::MAllocatorItemStatistic &Result, const Loom::Interface::MAllocatorHandle &Handle) override;
+  Loom::Interface::MAllocatorResult GetStatistic(Loom::Interface::MAllocatorStatistic& Result) override;
+  Loom::Interface::MAllocatorResult IsValid(BOOL& Result) override;
+  Loom::Interface::MAllocatorResult Allocate(Loom::Interface::MAllocatorHandle& Result, UINT64 Request) override;
+  Loom::Interface::MAllocatorResult Free(const Loom::Interface::MAllocatorHandle& Handle) override;
+  Loom::Interface::MAllocatorResult ReSize(const Loom::Interface::MAllocatorHandle& Handle) override;
+  Loom::Interface::MAllocatorResult Resolve(LPVOID& Result, const Loom::Interface::MAllocatorHandle& Handle) override;
+  Loom::Interface::MAllocatorResult UnResolve(const Loom::Interface::MAllocatorHandle& Handle) override;
+  Loom::Interface::MAllocatorResult GetItemStatistic(Loom::Interface::MAllocatorItemStatistic& Result,
+                                                     const Loom::Interface::MAllocatorHandle& Handle) override;
 
   // RunTime_ASL_Allocator_Win32
   BOOL Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
