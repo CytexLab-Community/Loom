@@ -54,7 +54,8 @@ private:
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
   RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
-  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64 Offset);
+  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64& Handle, UINT64 Offset);
+  RunTime_ASL_Allocator_Win32_SysResult extend_sys_heap(UINT64 Request);
 
 public:
   // IUnknown

@@ -201,3 +201,52 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_heap(U
 
   return res;
 }
+
+RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_sys_heap(UINT64 Request)
+{
+  RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
+
+  LPVOID new_sys_heap = VirtualAlloc(nullptr, Request, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+
+  if (new_sys_heap == nullptr)
+  {
+    UINT32 error = GetLastError();
+    res.Error = RunTime_ASL_Allocator_Win32_Error::SystemError;
+    res.SystemError = error;
+    return res;
+  }
+
+  LoomMemCopy(new_sys_heap, this->sys_heap, this->sys_heap_size);
+
+  INT32 out = VirtualFree(this->sys_heap, 0, MEM_RELEASE);
+
+  if (out != 1)
+  {
+    UINT32 error = GetLastError();
+    res.Error = RunTime_ASL_Allocator_Win32_Error::SystemError;
+    res.SystemError = error;
+    return res;
+  }
+
+  this->sys_heap_size = Request;
+  this->statistic_sys_heap.Size = Request;
+  this->statistic_sys_heap.Free = Request - this->statistic_sys_heap.Used;
+
+  return res;
+}
+
+RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(UINT64& Handle, UINT64 Offset)
+{
+  RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
+
+  UINT64 cur_size = this->statistic.Allocated * sizeof(RunTime_ASL_Allocator_Win32_Item);
+  UINT64 required_size = cur_size + sizeof(RunTime_ASL_Allocator_Win32_Item);
+
+  if (required_size < this->sys_heap_size)
+  {
+    RunTime_ASL_Allocator_Win32_SysResult ex_res = this->extend_sys_heap(required_size * 2);
+
+    if (ex_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
+      return ex_res;
+  }
+}
