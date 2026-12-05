@@ -298,6 +298,9 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(U
   item->Handle = handle;
   item->Refs = 0;
 
+  this->statistic_sys_heap.Used += sizeof(RunTime_ASL_Allocator_Win32_Item);
+  this->statistic_sys_heap.Free -= sizeof(RunTime_ASL_Allocator_Win32_Item);
+
   Handle = handle;
 
   return res;
@@ -369,6 +372,10 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Allocate(Loom::In
   }
 
   Result.Handle = handle;
+
+  this->statistic.Used += Request;
+  this->statistic.Free -= Request;
+  this->statistic.Allocated++;
 
   return res;
 }
