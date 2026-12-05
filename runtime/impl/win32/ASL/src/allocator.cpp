@@ -74,6 +74,7 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 Start
 
   this->heap_size = StartHeapSize;
   this->sys_heap_size = StartSysHeapSize;
+  this->new_handle = 0;
 
   this->statistic.Size = StartHeapSize;
   this->statistic.Free = StartHeapSize;

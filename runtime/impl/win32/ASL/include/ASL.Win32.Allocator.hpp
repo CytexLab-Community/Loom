@@ -46,11 +46,14 @@ private:
   UINT64 heap_size;
   UINT64 refs;
 
+  UINT64 new_handle;
+
   Loom::Interface::MAllocatorStatistic statistic;
 
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
   RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
+  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64 Offset);
 
 public:
   // IUnknown
