@@ -19,11 +19,18 @@ enum class RunTime_ASL_Allocator_Win32_Error : UINT8
 {
   None = 0,
   InvalidStartSysHeapSize = 1,
+  SystemError = 2,
 };
 
 struct RunTime_ASL_Allocator_Win32_Result
 {
   RunTime_ASL_Allocator_Win32_Error Error;
+};
+
+struct RunTime_ASL_Allocator_Win32_SysResult
+{
+  RunTime_ASL_Allocator_Win32_Error Error;
+  UINT32 SystemError;
 };
 
 class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
@@ -42,6 +49,7 @@ private:
 
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
+  RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
 
 public:
   // IUnknown

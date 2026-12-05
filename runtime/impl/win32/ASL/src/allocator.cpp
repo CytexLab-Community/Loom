@@ -156,3 +156,32 @@ UINT64 RunTime_ASL_Allocator_Win32::get_offset(UINT64 Request)
 
   return cur_offset;
 }
+
+RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_heap(UINT64 Request)
+{
+  RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
+
+  LPVOID new_heap = VirtualAlloc(0, Request, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+
+  if (new_heap == nullptr)
+  {
+    UINT32 error = GetLastError();
+    res.Error = RunTime_ASL_Allocator_Win32_Error::SystemError;
+    res.SystemError = error;
+    return res;
+  }
+
+  LoomMemCopy(new_heap, this->heap, this->heap_size);
+
+  INT32 out = VirtualFree(this->heap, 0, MEM_RELEASE);
+
+  if (out != 1)
+  {
+    UINT32 error = GetLastError();
+    res.Error = RunTime_ASL_Allocator_Win32_Error::SystemError;
+    res.SystemError = error;
+    return res;
+  }
+
+  return res;
+}
