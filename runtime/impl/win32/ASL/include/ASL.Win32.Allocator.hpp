@@ -41,6 +41,7 @@ private:
   Loom::Interface::MAllocatorStatistic statistic;
 
   BOOL find_hope(UINT64 Request);
+  UINT64 get_offset(UINT64 Request);
 
 public:
   // IUnknown
