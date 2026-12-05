@@ -18,6 +18,7 @@ namespace Loom
       InvalidHandle = 2,
       AllocatorIsHandle = 3,
       SystemError = 4,
+      ImplamentantionError = 5,
     };
 
 #pragma pack(push, 8)
@@ -30,6 +31,7 @@ namespace Loom
     {
       EAllocatorError Error;
       UINT32 SystemError;
+      LPVOID ImplamentantionResult;
     };
 
     struct MAllocatorItemStatistic
