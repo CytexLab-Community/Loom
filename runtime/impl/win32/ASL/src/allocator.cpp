@@ -174,6 +174,12 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_heap(U
     return res;
   }
 
+  if (this->statistic.TotalRefs != 0)
+  {
+    res.Error = RunTime_ASL_Allocator_Win32_Error::AllocatorIsHandle;
+    return res;
+  }
+
   LPVOID new_heap = VirtualAlloc(0, Request, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 
   if (new_heap == nullptr)
