@@ -38,3 +38,84 @@ void RunTime_ASL_Allocator_Win32::Move(IMovable* Source)
 
   LoomMemSet(&this->statistic, 0x00, sizeof(this->statistic));
 }
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  if (StartSysHeapSize % sizeof(RunTime_ASL_Allocator_Win32_Item) != 0)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidStartSysHeapSize;
+  }
+
+  this->heap = VirtualAlloc(nullptr, StartHeapSize, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+
+  if (this->heap == nullptr)
+  {
+    UINT32 error = GetLastError();
+    res.Error = Loom::Interface::EAllocatorError::SystemError;
+    res.SystemError = error;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::None;
+    return res;
+  }
+
+  this->sys_heap = (RunTime_ASL_Allocator_Win32_Item*)VirtualAlloc(nullptr, StartSysHeapSize, MEM_RESERVE | MEM_COMMIT,
+                                                                   PAGE_READWRITE);
+
+  if (this->sys_heap == nullptr)
+  {
+    UINT32 error = GetLastError();
+    res.Error = Loom::Interface::EAllocatorError::SystemError;
+    res.SystemError = error;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::None;
+    return res;
+  }
+
+  this->heap_size = StartHeapSize;
+  this->sys_heap_size = StartSysHeapSize;
+
+  this->statistic.Size = StartHeapSize;
+  this->statistic.Free = StartHeapSize;
+  this->statistic.Used = 0;
+  this->statistic.Allocated = 0;
+  this->statistic.TotalRefs = 0;
+
+  return res;
+}
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::DeInit()
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  INT32 out = VirtualFree(this->heap, 0, MEM_RELEASE);
+
+  if (out != 1)
+  {
+    UINT32 error = GetLastError();
+    res.Error = Loom::Interface::EAllocatorError::SystemError;
+    res.SystemError = error;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::None;
+    return res;
+  }
+
+  out = VirtualFree(this->sys_heap, 0, MEM_RELEASE);
+
+  if (out != 1)
+  {
+    UINT32 error = GetLastError();
+    res.Error = Loom::Interface::EAllocatorError::SystemError;
+    res.SystemError = error;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::None;
+    return res;
+  }
+
+  this->heap = nullptr;
+  this->sys_heap = nullptr;
+  this->heap_size = 0;
+  this->sys_heap_size = 0;
+
+  LoomMemSet(&this->statistic, 0x00, sizeof(this->statistic));
+
+  return res;
+}
