@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "IUnknown.hpp"
 #include "types.hpp"
 
 namespace Loom
@@ -50,6 +51,14 @@ namespace Loom
     class IAllocator
     {
     public:
+      static InterfaceID QueryInterfaceID()
+      {
+        return {(UINT64)0xc3a7a480717bc92c, // CytexLab
+                (UINT64)0x33d0fa882c35523c, // Loom
+                (UINT64)0x00a3836715795fe3, // Specification.RunTime.Allocator
+                1};
+      }
+
       virtual MAllocatorResult GetStatistic(MAllocatorStatistic& Result) = 0;
       virtual MAllocatorResult IsValid(BOOL& Result) = 0;
 
@@ -59,7 +68,6 @@ namespace Loom
 
       virtual MAllocatorResult Resolve(LPVOID& Result, const MAllocatorHandle& Handle) = 0;
       virtual MAllocatorResult UnResolve(const MAllocatorHandle& Handle) = 0;
-      virtual MAllocatorResult GetRefs(const MAllocatorHandle& Handle) = 0;
       virtual MAllocatorResult GetItemStatistic(MAllocatorItemStatistic& Result, const MAllocatorHandle& Handle) = 0;
     };
   } // namespace Interface

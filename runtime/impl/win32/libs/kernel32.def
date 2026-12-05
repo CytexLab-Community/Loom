@@ -1,5 +1,10 @@
 LIBRARY kernel32
 EXPORTS
+    GetLastError
     ExitProcess
     VirtualAlloc
     VirtualFree
+    VirtualProtect
+    LoadLibraryW
+    FreeLibrary
+    GetProcAddress

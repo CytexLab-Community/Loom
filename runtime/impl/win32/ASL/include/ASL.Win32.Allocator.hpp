@@ -1,0 +1,35 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+#pragma once
+
+#include "Loom/Interface/IUnknown.hpp"
+#include "Loom/Interface/IMovable.hpp"
+#include "Loom/Interface/IAllocator.hpp"
+
+class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown, Loom::Interface::IMovable, Loom::Interface::IAllocator
+{
+public:
+  // IUnknown
+  UINT64 QueryObjectSize() override;
+  LPVOID QueryInterface(Loom::Interface::InterfaceID Interface) override;
+  void AddRef() override;
+  void Release() override;
+
+  // IMovable
+  void Move(IMovable *Source) override;
+
+  // IAllocator
+  Loom::Interface::MAllocatorResult GetStatistic(Loom::Interface::MAllocatorStatistic &Result) override;
+  Loom::Interface::MAllocatorResult IsValid(BOOL &Result) override;
+  Loom::Interface::MAllocatorResult Allocate(Loom::Interface::MAllocatorHandle &Result, UINT64 Request) override;
+  Loom::Interface::MAllocatorResult Free(const Loom::Interface::MAllocatorHandle &Handle) override;
+  Loom::Interface::MAllocatorResult ReSize(const Loom::Interface::MAllocatorHandle &Handle) override;
+  Loom::Interface::MAllocatorResult Resolve(LPVOID &Result, const Loom::Interface::MAllocatorHandle &Handle) override;
+  Loom::Interface::MAllocatorResult UnResolve(const Loom::Interface::MAllocatorHandle &Handle) override;
+  Loom::Interface::MAllocatorResult GetItemStatistic(Loom::Interface::MAllocatorItemStatistic &Result, const Loom::Interface::MAllocatorHandle &Handle) override;
+
+  // RunTime_ASL_Allocator_Win32
+  BOOL Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
+};
