@@ -189,5 +189,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_heap(U
     return res;
   }
 
+  this->statistic.Size = Request;
+  this->statistic.Free = Request - this->statistic.Used;
+
   return res;
 }
