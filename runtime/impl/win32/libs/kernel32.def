@@ -5,3 +5,6 @@ EXPORTS
     VirtualAlloc
     VirtualFree
     VirtualProtect
+    LoadLibraryW
+    FreeLibrary
+    GetProcAddress

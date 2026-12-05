@@ -40,4 +40,7 @@ extern "C"
   __declspec(dllimport) INT32 VirtualFree(LPVOID lpAddress, UINT64 dwSize, DWORD dwFreeType);
   __declspec(dllimport) BOOL VirtualProtect(LPVOID lpAddress, UINT64 dwSize, DWORD flNewProtect,
                                             LPDWORD lpflOldProtect);
+  __declspec(dllimport) LPVOID LoadLibraryW(LPCWCHAR lpLibFileName);
+  __declspec(dllimport) LPVOID GetProcAddress(LPVOID hModule, LPCCHAR lpProcName);
+  __declspec(dllimport) INT32 FreeLibrary(LPVOID hLibModule);
 }
