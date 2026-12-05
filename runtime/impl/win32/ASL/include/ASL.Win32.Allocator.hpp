@@ -13,6 +13,7 @@ struct RunTime_ASL_Allocator_Win32_Item
   UINT64 Size;
   UINT64 Offset;
   UINT64 Refs;
+  UINT64 Handle;
 };
 
 enum class RunTime_ASL_Allocator_Win32_Error : UINT8
@@ -54,7 +55,7 @@ private:
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
   RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
-  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64& Handle, UINT64 Offset);
+  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64& Handle, UINT64 Offset, UINT64 Size);
   RunTime_ASL_Allocator_Win32_SysResult extend_sys_heap(UINT64 Request);
 
 public:

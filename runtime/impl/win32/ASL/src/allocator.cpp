@@ -241,7 +241,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_sys_he
   return res;
 }
 
-RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(UINT64& Handle, UINT64 Offset)
+RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(UINT64& Handle, UINT64 Offset,
+                                                                               UINT64 Size)
 {
   RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
 
@@ -255,4 +256,43 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(U
     if (ex_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
       return ex_res;
   }
+
+  UINT64 index = 0;
+  BOOL found_index = false;
+
+  for (UINT64 i = 0; i < this->statistic.Allocated; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[i];
+
+    if (item->Offset > Offset)
+    {
+      index = i;
+      found_index = true;
+      break;
+    }
+  }
+
+  if (found_index == false)
+    index = this->statistic.Allocated;
+
+  for (UINT64 i = index; i < this->statistic.Allocated; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item1 = &this->sys_heap[i];
+    RunTime_ASL_Allocator_Win32_Item* item2 = &this->sys_heap[i + 1];
+
+    LoomMemCopy(item2, item1, sizeof(RunTime_ASL_Allocator_Win32_Item));
+  }
+
+  UINT64 handle = this->new_handle++;
+
+  RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[index];
+
+  item->Offset = Offset;
+  item->Size = Size;
+  item->Handle = handle;
+  item->Refs = 0;
+
+  Handle = handle;
+
+  return res;
 }
