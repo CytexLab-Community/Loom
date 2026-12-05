@@ -67,6 +67,7 @@ public:
 
   // IAllocator
   Loom::Interface::MAllocatorResult GetStatistic(Loom::Interface::MAllocatorStatistic& Result) override;
+  Loom::Interface::MAllocatorResult GetStatisticSysHeap(Loom::Interface::MAllocatorStatisticSysHeap& Result) override;
   Loom::Interface::MAllocatorResult IsValid(BOOL& Result) override;
   Loom::Interface::MAllocatorResult Allocate(Loom::Interface::MAllocatorHandle& Result, UINT64 Request) override;
   Loom::Interface::MAllocatorResult Free(const Loom::Interface::MAllocatorHandle& Handle) override;
