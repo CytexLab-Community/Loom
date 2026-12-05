@@ -25,6 +25,7 @@ private:
 
   UINT64 sys_heap_size;
   UINT64 heap_size;
+  UINT64 refs;
 
   Loom::Interface::MAllocatorStatistic statistic;
 
