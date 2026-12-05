@@ -15,6 +15,7 @@ file(GLOB_RECURSE Loom.RunTime.ASL.Windows_src CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/ASL/src/*.hpp"
     )
 target_sources(Loom.RunTime.ASL.Windows PRIVATE ${Loom.RunTime.ASL.Windows_src})
+target_link_libraries(Loom.RunTime.ASL.Windows PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/impl/win32/libs/kernel32.lib")
 target_link_libraries(Loom.RunTime.ASL.Windows PUBLIC Loom.RunTime.Specification Loom.LibBase.Windows Loom.Meta)
 target_compile_definitions(Loom.RunTime.ASL.Windows PRIVATE BUILD_LOOM_RUNTIME_ASL_WINDOWS LOOM_MODULE="RunTime.ASL.Windows")
 
