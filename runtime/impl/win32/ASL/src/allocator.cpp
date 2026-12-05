@@ -317,6 +317,8 @@ void RunTime_ASL_Allocator_Win32::fast_defragment()
       continue;
     }
 
+    LoomMemCopy((LPBYTE)this->heap + cur_offset, (LPBYTE)this->heap + item->Offset, item->Size);
+
     item->Offset = cur_offset;
     cur_offset += item->Size;
   }
