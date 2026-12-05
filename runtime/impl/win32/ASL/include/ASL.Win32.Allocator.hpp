@@ -20,6 +20,7 @@ enum class RunTime_ASL_Allocator_Win32_Error : UINT8
   None = 0,
   InvalidStartSysHeapSize = 1,
   SystemError = 2,
+  InvalidRequest = 3,
 };
 
 struct RunTime_ASL_Allocator_Win32_Result
