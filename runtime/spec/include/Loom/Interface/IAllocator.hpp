@@ -48,6 +48,13 @@ namespace Loom
       UINT64 Allocated;
       UINT64 TotalRefs;
     };
+
+    struct MAllocatorStatisticSysHeap
+    {
+      UINT64 Size;
+      UINT64 Used;
+      UINT64 Free;
+    };
 #pragma pack(pop)
 
     class IAllocator
@@ -62,6 +69,7 @@ namespace Loom
       }
 
       virtual MAllocatorResult GetStatistic(MAllocatorStatistic& Result) = 0;
+      virtual MAllocatorResult GetStatisticSysHeap(MAllocatorStatisticSysHeap& Result) = 0;
       virtual MAllocatorResult IsValid(BOOL& Result) = 0;
 
       virtual MAllocatorResult Allocate(MAllocatorHandle& Result, UINT64 Request) = 0;
