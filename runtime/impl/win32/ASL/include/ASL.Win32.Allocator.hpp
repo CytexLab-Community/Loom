@@ -51,5 +51,5 @@ public:
                                                      const Loom::Interface::MAllocatorHandle& Handle) override;
 
   // RunTime_ASL_Allocator_Win32
-  BOOL Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
+  Loom::Interface::MAllocatorResult Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
 };
