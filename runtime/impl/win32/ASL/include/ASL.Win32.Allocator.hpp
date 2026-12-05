@@ -15,6 +15,17 @@ struct RunTime_ASL_Allocator_Win32_Item
   UINT64 Refs;
 };
 
+enum class RunTime_ASL_Allocator_Win32_Error : UINT8
+{
+  None = 0,
+  InvalidStartSysHeapSize = 1,
+};
+
+struct RunTime_ASL_Allocator_Win32_Result
+{
+  RunTime_ASL_Allocator_Win32_Error Error;
+};
+
 class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
                                     Loom::Interface::IMovable,
                                     Loom::Interface::IAllocator
@@ -51,5 +62,8 @@ public:
                                                      const Loom::Interface::MAllocatorHandle& Handle) override;
 
   // RunTime_ASL_Allocator_Win32
+  RunTime_ASL_Allocator_Win32_Result LastResult;
+
   Loom::Interface::MAllocatorResult Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
+  Loom::Interface::MAllocatorResult DeInit();
 };
