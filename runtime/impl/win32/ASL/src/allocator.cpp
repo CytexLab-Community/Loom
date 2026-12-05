@@ -390,3 +390,72 @@ RunTime_ASL_Allocator_Win32_Item* RunTime_ASL_Allocator_Win32::get_item(UINT64 H
 
   return nullptr;
 }
+
+void RunTime_ASL_Allocator_Win32::update_statistic_sys_heap()
+{
+  this->statistic_sys_heap.Used = this->statistic.Allocated * sizeof(RunTime_ASL_Allocator_Win32_Item);
+  this->statistic_sys_heap.Free = this->sys_heap_size - this->statistic_sys_heap.Used;
+}
+
+RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::remove_item(UINT64 Handle)
+{
+  RunTime_ASL_Allocator_Win32_SysResult res = {RunTime_ASL_Allocator_Win32_Error::None, 0};
+
+  UINT64 index = 0;
+  BOOL found = false;
+
+  for (UINT64 i = 0; i < this->statistic.Allocated; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[i];
+
+    if (item->Handle == Handle)
+    {
+      index = i;
+      found = true;
+      break;
+    }
+  }
+
+  if (found == false)
+  {
+    res.Error = RunTime_ASL_Allocator_Win32_Error::InvalidItem;
+    return res;
+  }
+
+  for (UINT64 i = index; i < this->statistic.Allocated - 1; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item1 = &this->sys_heap[i];
+    RunTime_ASL_Allocator_Win32_Item* item2 = &this->sys_heap[i + 1];
+
+    LoomMemCopy(item2, item1, sizeof(RunTime_ASL_Allocator_Win32_Item));
+  }
+
+  this->statistic.Allocated--;
+  this->update_statistic_sys_heap();
+
+  return res;
+}
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Free(const Loom::Interface::MAllocatorHandle& Handle)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  RunTime_ASL_Allocator_Win32_Item* item = this->get_item(Handle.Handle);
+
+  if (item->Refs != 0)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ItemIsHandle;
+    return res;
+  }
+
+  RunTime_ASL_Allocator_Win32_SysResult sys_res = this->remove_item(Handle.Handle);
+
+  if (sys_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult = sys_res;
+    return res;
+  }
+
+  return res;
+}

@@ -23,6 +23,7 @@ enum class RunTime_ASL_Allocator_Win32_Error : UINT8
   SystemError = 2,
   InvalidRequest = 3,
   AllocatorIsHandle = 4,
+  InvalidItem = 5,
 };
 
 struct RunTime_ASL_Allocator_Win32_SysResult
@@ -55,6 +56,8 @@ private:
   RunTime_ASL_Allocator_Win32_SysResult extend_sys_heap(UINT64 Request);
   RunTime_ASL_Allocator_Win32_Item* get_item(UINT64 Handle);
   void fast_defragment();
+  RunTime_ASL_Allocator_Win32_SysResult remove_item(UINT64 Handle);
+  void update_statistic_sys_heap();
 
 public:
   // IUnknown
