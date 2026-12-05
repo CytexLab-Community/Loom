@@ -296,3 +296,22 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(U
 
   return res;
 }
+
+void RunTime_ASL_Allocator_Win32::fast_defragment()
+{
+  UINT64 cur_offset = 0;
+
+  for (UINT64 i = 0; i < this->statistic.Allocated; i++)
+  {
+    RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[i];
+
+    if (item->Refs != 0)
+    {
+      cur_offset = item->Offset;
+      continue;
+    }
+
+    item->Offset = cur_offset;
+    cur_offset += item->Size;
+  }
+}

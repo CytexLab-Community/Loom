@@ -57,6 +57,7 @@ private:
   RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
   RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64& Handle, UINT64 Offset, UINT64 Size);
   RunTime_ASL_Allocator_Win32_SysResult extend_sys_heap(UINT64 Request);
+  void fast_defragment();
 
 public:
   // IUnknown
