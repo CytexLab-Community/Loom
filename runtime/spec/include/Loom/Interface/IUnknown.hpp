@@ -24,9 +24,7 @@ namespace Loom
     {
     public:
       virtual UINT64 QueryObjectSize() = 0;
-      virtual UINT64 QueryInterfaceCount() = 0;
       virtual LPVOID QueryInterface(InterfaceID Interface) = 0;
-      virtual BOOL IsAvailableCast(InterfaceID Interface) = 0;
       virtual void AddRef() = 0;
       virtual void Release() = 0;
     };
