@@ -480,3 +480,61 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::IsValid(BOOL& Res
   Result = true;
   return res;
 }
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Resolve(LPVOID& Result,
+                                                                       const Loom::Interface::MAllocatorHandle& Handle)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  RunTime_ASL_Allocator_Win32_Item* item = this->get_item(Handle.Handle);
+
+  if (item == nullptr)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidItem;
+    return res;
+  }
+
+  LPVOID ptr = (LPBYTE)this->heap + item->Offset;
+  item->Refs++;
+
+  this->statistic.TotalRefs++;
+
+  Result = ptr;
+
+  return res;
+}
+
+Loom::Interface::MAllocatorResult
+RunTime_ASL_Allocator_Win32::UnResolve(const Loom::Interface::MAllocatorHandle& Handle)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  if (this->statistic.TotalRefs == 0)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidRequest;
+    return res;
+  }
+
+  RunTime_ASL_Allocator_Win32_Item* item = this->get_item(Handle.Handle);
+
+  if (item == nullptr)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidItem;
+    return res;
+  }
+
+  if (item->Refs == 0)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidRequest;
+    return res;
+  }
+
+  item->Refs--;
+  this->statistic.TotalRefs--;
+
+  return res;
+}
