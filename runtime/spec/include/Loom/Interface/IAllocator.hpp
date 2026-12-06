@@ -75,7 +75,7 @@ namespace Loom
 
       virtual MAllocatorResult Allocate(MAllocatorHandle& Result, UINT64 Request) = 0;
       virtual MAllocatorResult Free(const MAllocatorHandle& Handle) = 0;
-      virtual MAllocatorResult ReSize(const MAllocatorHandle& Handle) = 0;
+      virtual MAllocatorResult ReSize(MAllocatorHandle& NewHandle, const MAllocatorHandle& Handle) = 0;
 
       virtual MAllocatorResult Resolve(LPVOID& Result, const MAllocatorHandle& Handle) = 0;
       virtual MAllocatorResult UnResolve(const MAllocatorHandle& Handle) = 0;
