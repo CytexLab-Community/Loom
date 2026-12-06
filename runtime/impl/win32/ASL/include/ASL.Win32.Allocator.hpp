@@ -40,8 +40,6 @@ private:
   RunTime_ASL_Allocator_Win32_Item* sys_heap;
   LPVOID heap;
 
-  UINT64 sys_heap_size;
-  UINT64 heap_size;
   UINT64 refs;
 
   UINT64 new_handle;
@@ -52,7 +50,7 @@ private:
   BOOL find_hope(UINT64 Request);
   UINT64 get_offset(UINT64 Request);
   RunTime_ASL_Allocator_Win32_SysResult extend_heap(UINT64 Request);
-  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64& Handle, UINT64 Offset, UINT64 Size);
+  RunTime_ASL_Allocator_Win32_SysResult insert_item(UINT64 Handle, UINT64 Offset, UINT64 Size);
   RunTime_ASL_Allocator_Win32_SysResult extend_sys_heap(UINT64 Request);
   RunTime_ASL_Allocator_Win32_Item* get_item(UINT64 Handle);
   void fast_defragment();
