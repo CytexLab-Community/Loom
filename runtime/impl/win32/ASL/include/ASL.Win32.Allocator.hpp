@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "ASL.Win32.ABI.hpp"
 #include "Loom/Interface/IAllocator.hpp"
 #include "Loom/Interface/IMovable.hpp"
 #include "Loom/Interface/IUnknown.hpp"
@@ -32,9 +33,9 @@ struct RunTime_ASL_Allocator_Win32_SysResult
   UINT32 SystemError;
 };
 
-class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
-                                    Loom::Interface::IMovable,
-                                    Loom::Interface::IAllocator
+class LOOM_RUNTIME_ASL_WINDOWS_ABI RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
+                                                                 Loom::Interface::IMovable,
+                                                                 Loom::Interface::IAllocator
 {
 private:
   RunTime_ASL_Allocator_Win32_Item* sys_heap;
