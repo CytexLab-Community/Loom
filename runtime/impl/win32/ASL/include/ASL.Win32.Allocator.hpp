@@ -73,7 +73,6 @@ public:
   Loom::Interface::MAllocatorResult IsValid(BOOL& Result) override;
   Loom::Interface::MAllocatorResult Allocate(Loom::Interface::MAllocatorHandle& Result, UINT64 Request) override;
   Loom::Interface::MAllocatorResult Free(const Loom::Interface::MAllocatorHandle& Handle) override;
-  Loom::Interface::MAllocatorResult ReSize(const Loom::Interface::MAllocatorHandle& Handle) override;
   Loom::Interface::MAllocatorResult Resolve(LPVOID& Result, const Loom::Interface::MAllocatorHandle& Handle) override;
   Loom::Interface::MAllocatorResult UnResolve(const Loom::Interface::MAllocatorHandle& Handle) override;
   Loom::Interface::MAllocatorResult GetItemStatistic(Loom::Interface::MAllocatorItemStatistic& Result,
