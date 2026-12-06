@@ -23,7 +23,7 @@ public:
   void Release() override;
 
   // IApplication
-  IUnknown * QueryObject(Loom::Interface::InterfaceID Interface) override;
+  IUnknown* QueryObject(Loom::Interface::InterfaceID Interface) override;
 
   // RunTime_ASL_Application_Win32
   UINT64 QueryRefsCount();

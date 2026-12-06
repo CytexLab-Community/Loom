@@ -538,3 +538,24 @@ RunTime_ASL_Allocator_Win32::UnResolve(const Loom::Interface::MAllocatorHandle& 
 
   return res;
 }
+
+Loom::Interface::MAllocatorResult
+RunTime_ASL_Allocator_Win32::GetItemStatistic(Loom::Interface::MAllocatorItemStatistic& Result,
+                                              const Loom::Interface::MAllocatorHandle& Handle)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  RunTime_ASL_Allocator_Win32_Item* item = this->get_item(Handle.Handle);
+
+  if (item == nullptr)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidItem;
+    return res;
+  }
+
+  Loom::Interface::MAllocatorItemStatistic stat = {item->Size, item->Refs};
+  Result = stat;
+
+  return res;
+}
