@@ -444,3 +444,39 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Free(const Loom::
 
   return res;
 }
+
+Loom::Interface::MAllocatorResult
+RunTime_ASL_Allocator_Win32::GetStatistic(Loom::Interface::MAllocatorStatistic& Result)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+  Result = this->statistic;
+  return res;
+}
+
+Loom::Interface::MAllocatorResult
+RunTime_ASL_Allocator_Win32::GetStatisticSysHeap(Loom::Interface::MAllocatorStatisticSysHeap& Result)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+  Result = this->statistic_sys_heap;
+  return res;
+}
+
+Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::IsValid(BOOL& Result)
+{
+  Loom::Interface::MAllocatorResult res = {Loom::Interface::EAllocatorError::None, 0, &this->LastResult};
+
+  if (this->heap == nullptr)
+  {
+    Result = false;
+    return res;
+  }
+
+  if (this->sys_heap == nullptr)
+  {
+    Result = false;
+    return res;
+  }
+
+  Result = true;
+  return res;
+}
