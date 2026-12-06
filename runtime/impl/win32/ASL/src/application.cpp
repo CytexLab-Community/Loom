@@ -4,16 +4,7 @@
 
 #include "application.hpp"
 #include "Loom/Interface/IAllocator.hpp"
-
-BOOL CompareInterfaceID(Loom::Interface::InterfaceID Id1, Loom::Interface::InterfaceID Id2)
-{
-  if (Id1.DeveloperHash == Id2.DeveloperHash and Id1.ComponentHash == Id2.ComponentHash and
-      Id1.ProjectHash == Id2.ProjectHash and Id1.InterfaceVersion == Id2.InterfaceVersion)
-  {
-    return true;
-  }
-  return false;
-}
+#include "sysutil.hpp"
 
 UINT64 RunTime_ASL_Application_Win32::QueryObjectSize() { return sizeof(RunTime_ASL_Application_Win32); }
 
