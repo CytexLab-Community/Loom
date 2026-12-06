@@ -559,3 +559,6 @@ RunTime_ASL_Allocator_Win32::GetItemStatistic(Loom::Interface::MAllocatorItemSta
 
   return res;
 }
+
+RunTime_ASL_Allocator_Win32::RunTime_ASL_Allocator_Win32() {}
+RunTime_ASL_Allocator_Win32::~RunTime_ASL_Allocator_Win32() {}

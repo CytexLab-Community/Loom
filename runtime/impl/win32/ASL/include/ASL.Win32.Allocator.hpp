@@ -33,9 +33,9 @@ struct RunTime_ASL_Allocator_Win32_SysResult
   UINT32 SystemError;
 };
 
-class LOOM_RUNTIME_ASL_WINDOWS_ABI RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
-                                                                 Loom::Interface::IMovable,
-                                                                 Loom::Interface::IAllocator
+class RunTime_ASL_Allocator_Win32 : public Loom::Interface::IUnknown,
+                                    Loom::Interface::IMovable,
+                                    Loom::Interface::IAllocator
 {
 private:
   RunTime_ASL_Allocator_Win32_Item* sys_heap;
@@ -80,8 +80,16 @@ public:
                                                      const Loom::Interface::MAllocatorHandle& Handle) override;
 
   // RunTime_ASL_Allocator_Win32
+  LOOM_RUNTIME_ASL_WINDOWS_ABI RunTime_ASL_Allocator_Win32();
+  LOOM_RUNTIME_ASL_WINDOWS_ABI ~RunTime_ASL_Allocator_Win32();
+
+  RunTime_ASL_Allocator_Win32(RunTime_ASL_Allocator_Win32&) = delete;
+  RunTime_ASL_Allocator_Win32(RunTime_ASL_Allocator_Win32&&) = delete;
+  RunTime_ASL_Allocator_Win32& operator=(const RunTime_ASL_Allocator_Win32&) = delete;
+  RunTime_ASL_Allocator_Win32& operator=(const RunTime_ASL_Allocator_Win32&&) = delete;
+
   RunTime_ASL_Allocator_Win32_SysResult LastResult;
 
-  Loom::Interface::MAllocatorResult Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
-  Loom::Interface::MAllocatorResult DeInit();
+  LOOM_RUNTIME_ASL_WINDOWS_ABI Loom::Interface::MAllocatorResult Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize);
+  LOOM_RUNTIME_ASL_WINDOWS_ABI Loom::Interface::MAllocatorResult DeInit();
 };
