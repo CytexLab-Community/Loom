@@ -35,7 +35,7 @@
 extern "C"
 {
   __declspec(dllimport) DWORD GetLastError();
-  __declspec(dllimport) void ExitProcess(DWORD uExitCode);
+  __declspec(dllimport) __attribute__((noreturn)) void ExitProcess(DWORD uExitCode);
   __declspec(dllimport) LPVOID VirtualAlloc(LPVOID lpAddress, UINT64 dwSize, DWORD flAllocationType, DWORD flProtect);
   __declspec(dllimport) INT32 VirtualFree(LPVOID lpAddress, UINT64 dwSize, DWORD dwFreeType);
   __declspec(dllimport) BOOL VirtualProtect(LPVOID lpAddress, UINT64 dwSize, DWORD flNewProtect,

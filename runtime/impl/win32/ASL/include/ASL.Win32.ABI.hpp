@@ -4,8 +4,15 @@
 
 #pragma once
 
+#include "types.hpp"
+
 #ifdef BUILD_LOOM_RUNTIME_ASL_WINDOWS
 #define LOOM_RUNTIME_ASL_WINDOWS_ABI __declspec(dllexport)
 #else
 #define LOOM_RUNTIME_ASL_WINDOWS_ABI __declspec(dllimport)
 #endif
+
+extern "C"
+{
+  LOOM_RUNTIME_ASL_WINDOWS_ABI INT32 _purecall();
+}
