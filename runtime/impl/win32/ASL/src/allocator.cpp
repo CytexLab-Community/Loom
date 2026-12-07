@@ -30,11 +30,11 @@ void RunTime_ASL_Allocator_Win32::Move(IMovable* Source)
   this->statistic = obj->statistic;
   this->statistic_sys_heap = obj->statistic_sys_heap;
 
-  this->heap = nullptr;
-  this->sys_heap = nullptr;
+  obj->heap = nullptr;
+  obj->sys_heap = nullptr;
 
-  LoomMemSet(&this->statistic, 0x00, sizeof(this->statistic));
-  LoomMemSet(&this->statistic_sys_heap, 0x00, sizeof(this->statistic_sys_heap));
+  LoomMemSet(&obj->statistic, 0x00, sizeof(obj->statistic));
+  LoomMemSet(&obj->statistic_sys_heap, 0x00, sizeof(obj->statistic_sys_heap));
 }
 
 Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 StartHeapSize, UINT64 StartSysHeapSize)
@@ -45,6 +45,7 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Init(UINT64 Start
   {
     res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
     this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidStartSysHeapSize;
+    return res;
   }
 
   this->heap = VirtualAlloc(nullptr, StartHeapSize, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
@@ -194,6 +195,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_heap(U
     return res;
   }
 
+  this->heap = new_heap;
+
   this->statistic.Size = Request;
   this->statistic.Free = Request - this->statistic.Used;
 
@@ -232,6 +235,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::extend_sys_he
     return res;
   }
 
+  this->sys_heap = (RunTime_ASL_Allocator_Win32_Item*)new_sys_heap;
+
   this->statistic_sys_heap.Size = Request;
   this->update_statistic_sys_heap();
 
@@ -245,7 +250,7 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(U
 
   UINT64 required_size = this->statistic_sys_heap.Size + sizeof(RunTime_ASL_Allocator_Win32_Item);
 
-  if (required_size < this->statistic_sys_heap.Size)
+  if (required_size > this->statistic_sys_heap.Size)
   {
     RunTime_ASL_Allocator_Win32_SysResult ex_res = this->extend_sys_heap(required_size * 2);
 
@@ -271,13 +276,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::insert_item(U
   if (found_index == false)
     index = this->statistic.Allocated;
 
-  for (UINT64 i = index; i < this->statistic.Allocated; i++)
-  {
-    RunTime_ASL_Allocator_Win32_Item* item1 = &this->sys_heap[i];
-    RunTime_ASL_Allocator_Win32_Item* item2 = &this->sys_heap[i + 1];
-
-    LoomMemCopy(item2, item1, sizeof(RunTime_ASL_Allocator_Win32_Item));
-  }
+  LoomMemCopy(&this->sys_heap[index + 1], &this->sys_heap[index],
+              (this->statistic.Allocated - index) * sizeof(RunTime_ASL_Allocator_Win32_Item));
 
   RunTime_ASL_Allocator_Win32_Item* item = &this->sys_heap[index];
 
@@ -299,7 +299,7 @@ void RunTime_ASL_Allocator_Win32::fast_defragment()
 
     if (item->Refs != 0)
     {
-      cur_offset = item->Offset;
+      cur_offset = item->Offset + item->Size;
       continue;
     }
 
@@ -349,6 +349,8 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Allocate(Loom::In
 
   if (sys_res.Error != RunTime_ASL_Allocator_Win32_Error::None)
   {
+    this->new_handle--;
+
     this->LastResult = sys_res;
     res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
     return res;
@@ -407,13 +409,8 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::remove_item(U
     return res;
   }
 
-  for (UINT64 i = index; i < this->statistic.Allocated - 1; i++)
-  {
-    RunTime_ASL_Allocator_Win32_Item* item1 = &this->sys_heap[i];
-    RunTime_ASL_Allocator_Win32_Item* item2 = &this->sys_heap[i + 1];
-
-    LoomMemCopy(item2, item1, sizeof(RunTime_ASL_Allocator_Win32_Item));
-  }
+  LoomMemCopy(&this->sys_heap[index], &this->sys_heap[index + 1],
+              (this->statistic.Allocated - 1) * sizeof(RunTime_ASL_Allocator_Win32_Item));
 
   return res;
 }
@@ -424,11 +421,20 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Free(const Loom::
 
   RunTime_ASL_Allocator_Win32_Item* item = this->get_item(Handle.Handle);
 
+  if (item == nullptr)
+  {
+    res.Error = Loom::Interface::EAllocatorError::ImplamentantionError;
+    this->LastResult.Error = RunTime_ASL_Allocator_Win32_Error::InvalidItem;
+    return res;
+  }
+
   if (item->Refs != 0)
   {
     res.Error = Loom::Interface::EAllocatorError::ItemIsHandle;
     return res;
   }
+
+  UINT64 item_size = item->Size;
 
   RunTime_ASL_Allocator_Win32_SysResult sys_res = this->remove_item(Handle.Handle);
 
@@ -439,6 +445,8 @@ Loom::Interface::MAllocatorResult RunTime_ASL_Allocator_Win32::Free(const Loom::
     return res;
   }
 
+  this->statistic.Used -= item_size;
+  this->statistic.Free += item_size;
   this->statistic.Allocated--;
   this->update_statistic_sys_heap();
 
