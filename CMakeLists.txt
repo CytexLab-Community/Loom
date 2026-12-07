@@ -37,5 +37,5 @@ file(GLOB_RECURSE Loom.Test.Inline_src CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/test/inline/src/*.hpp"
 )
 target_sources(Loom.Test.Inline PRIVATE ${Loom.Test.Inline_src})
-target_link_libraries(Loom.Test.Inline Loom.Core Loom.Meta)
+target_link_libraries(Loom.Test.Inline Loom.RunTime.ASL.Windows Loom.Core Loom.Meta)
 target_link_libraries(Loom.Test.Inline "${CMAKE_CURRENT_SOURCE_DIR}/runtime/impl/win32/libs/kernel32.lib")
