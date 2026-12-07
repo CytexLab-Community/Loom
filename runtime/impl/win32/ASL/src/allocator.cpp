@@ -410,7 +410,7 @@ RunTime_ASL_Allocator_Win32_SysResult RunTime_ASL_Allocator_Win32::remove_item(U
   }
 
   LoomMemCopy(&this->sys_heap[index], &this->sys_heap[index + 1],
-              (this->statistic.Allocated - 1) * sizeof(RunTime_ASL_Allocator_Win32_Item));
+              (this->statistic.Allocated - index - 1) * sizeof(RunTime_ASL_Allocator_Win32_Item));
 
   return res;
 }
