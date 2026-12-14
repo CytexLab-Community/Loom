@@ -1,0 +1,45 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "loom.windows.debug",
+      "displayName": "Loom for Windows (Debug)",
+      "binaryDir": "build/presets/loom.windows.clang.debug",
+      "generator": "Ninja",
+      "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "loom.windows.release",
+      "displayName": "Loom for Windows (Release)",
+      "binaryDir": "build/presets/loom.windows.clang.release",
+      "generator": "Ninja",
+      "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "loom.windows.minsizerel",
+      "displayName": "Loom for Windows (MinSizeRel)",
+      "binaryDir": "build/presets/loom.windows.clang.minsizerel",
+      "generator": "Ninja",
+      "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel"
+      }
+    },
+    {
+      "name": "loom.windows.relwithdebinfo",
+      "displayName": "Loom for Windows (RelWithDebInfo)",
+      "binaryDir": "build/presets/loom.windows.clang.relwithdebinfo",
+      "generator": "Ninja",
+      "toolchainFile": "cmake/loom.windows.clang.toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    }
+  ]
+}

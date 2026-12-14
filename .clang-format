@@ -1,0 +1,16 @@
+UseTab: Never
+IndentWidth: 2
+TabWidth: 4
+AccessModifierOffset: -2
+ColumnLimit: 120
+PointerAlignment: Left
+SortIncludes: CaseSensitive
+NamespaceIndentation: All
+BreakBeforeBraces: Allman
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceInEmptyParentheses: false
+SpacesInParentheses: false
+IndentCaseLabels: true

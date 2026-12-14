@@ -1,0 +1,2 @@
+CompileFlags:
+  CompilationDatabase: build/presets/loom.windows.clang.debug

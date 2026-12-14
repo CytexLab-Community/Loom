@@ -1,0 +1,11 @@
+build
+out
+temp
+.idea
+.vscode
+.vs
+*.a
+*.lib
+*.exe
+*.o
+*.obj
