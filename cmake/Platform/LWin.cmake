@@ -26,8 +26,8 @@ set(BASE_FLAGS "${TARGET_ARCH} -nostdlib -nostdlibinc -ffreestanding -fno-stack-
 set(C_FLAGS "${BASE_FLAGS} -std=c11")
 set(CXX_FLAGS "${BASE_FLAGS} -std=c++17 -fno-rtti -fno-exceptions")
 set(ASM_FLAGS "${TARGET_ARCH}")
-set(EXE_LINKER_FLAGS "/machine:x64 /nodefaultlib /subsystem:windows,6.01 /entry:__loom_runtime_entry")
-set(SHARED_LINKER_FLAGS "/machine:x64 /nodefaultlib /entry:__loom_library_entry")
+set(EXE_LINKER_FLAGS "/machine:x64 /nodefaultlib /subsystem:windows,6.01 /entry:__loom_runtime_exec_entry")
+set(SHARED_LINKER_FLAGS "/machine:x64 /nodefaultlib /entry:__loom_runtime_library_entry")
 
 if (${CMAKE_BUILD_TYPE} STREQUAL "Debug")
 set(C_EXTEND_FLAGS "-O0 -g -DLOOM_DEBUG")
