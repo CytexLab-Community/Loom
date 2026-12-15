@@ -1,0 +1,17 @@
+Утилит-функции для управления памятью:
+LoomMemCopy
+LoomMemSetByte
+LoomMemSetWord
+LoomMemSetDoubleWord
+LoomMemSetQuadWord
+
+Алиасы:
+memcpy = LoomMemCopy
+memmove = LoomMemCopy
+memset = LoomMemSetByte
+
+Утилит-функции для управления строками:
+LoomStrCpyU(8/16/32)
+LoomStrSetU(8/16/32)
+LoomStrCmpU(8/16/32)
+LoomStrStrU(8/16/32)
