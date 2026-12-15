@@ -21,6 +21,17 @@ target_compile_definitions(Loom.WinLib PRIVATE BUILD_CYTEXLAB_LOOM_WINLIB)
 endif()
 
 # Ядро
+add_library(Loom.Core SHARED)
+target_sources(Loom.Core PRIVATE 
+${CMAKE_CURRENT_SOURCE_DIR}/core/src/stack.cpp
+)
+target_include_directories(Loom.Core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/core/inc)
+target_link_libraries(Loom.Core PUBLIC Loom.Meta)
+target_compile_definitions(Loom.Core PRIVATE BUILD_CYTELAB_LOOM_CORE CYTEXLAB_LOOM_MODULE="CytexLab.Loom.Core" CYTEXLAB_LOOM_CORE_STACK_SIZE=150)
+if (${CMAKE_SYSTEM_NAME} STREQUAL "LWin")
+target_link_libraries(Loom.Core PRIVATE Loom.WinLib)
+target_include_directories(Loom.Core PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/core/win/inc)
+endif()
 
 # Загрузчик RunTime
 
