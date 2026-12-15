@@ -1,3 +1,5 @@
+// Copyright (c) 2026, CytexLab Community
+
 #pragma once
 
 namespace CytexLab
