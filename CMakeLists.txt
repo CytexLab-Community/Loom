@@ -8,6 +8,8 @@ cmake_minimum_required(VERSION 3.20)
 project(Loom LANGUAGES CXX)
 
 # Мета библиотека
+add_library(Loom.Meta INTERFACE)
+target_include_directories(Loom.Meta INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/libs/meta/inc)
 
 # Дополнительные библиотеки для конкретной платформы
 
