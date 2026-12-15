@@ -12,6 +12,13 @@ add_library(Loom.Meta INTERFACE)
 target_include_directories(Loom.Meta INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/libs/meta/inc)
 
 # Дополнительные библиотеки для конкретной платформы
+if (${CMAKE_SYSTEM_NAME} STREQUAL "LWin")
+add_library(Loom.WinLib STATIC)
+target_sources(Loom.WinLib PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/libs/winlib/src/WinLib.cpp)
+target_include_directories(Loom.WinLib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/libs/winlib/inc)
+target_link_libraries(Loom.WinLib PUBLIC Loom.Meta)
+target_compile_definitions(Loom.WinLib PRIVATE BUILD_CYTEXLAB_LOOM_WINLIB)
+endif()
 
 # Ядро
 
