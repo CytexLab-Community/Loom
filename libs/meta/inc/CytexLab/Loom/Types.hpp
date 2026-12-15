@@ -60,6 +60,6 @@ namespace CytexLab
   } // namespace Loom
 } // namespace CytexLab
 
-#define MACRO_STR(s) reinterpret_cast<LPCCHAR>(s)
-#define MACRO_WSTR(s) reinterpret_cast<LPCWCHAR>(L s)
-#define MACRO_USTR(s) reinterpret_cast<LPCUCHAR>(U s)
+#define MACRO_STR(s) (reinterpret_cast<LPCCHAR>(s))
+#define MACRO_WSTR(s) (reinterpret_cast<LPCWCHAR>(L s))
+#define MACRO_USTR(s) (reinterpret_cast<LPCUCHAR>(U s))
