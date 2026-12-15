@@ -57,6 +57,9 @@ namespace CytexLab
     using LPCCHAR = const CHAR*;
     using LPCWCHAR = const WCHAR*;
     using LPCUCHAR = const UCHAR*;
+
+    using LPVOID = void*;
+    using LPCVOID = const void*;
   } // namespace Loom
 } // namespace CytexLab
 
